@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch công tác tuần</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #243b53;
+      font: 16px "Segoe UI", Arial, sans-serif;
+    }
+
+    .trang-lich {
+      max-width: 1920px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    .dau-trang {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .nhan-nho {
+      margin: 0 0 8px;
+      color: #71869b;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .ten-don-vi {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .thong-tin-tuan {
+      text-align: right;
+    }
+
+    .thong-tin-tuan h2 {
+      margin: 0 0 8px;
+      color: #175e91;
+      font-size: 24px;
+    }
+
+    .thong-tin-tuan p {
+      margin: 0;
+      color: #647b91;
+      line-height: 1.6;
+    }
+
+    .chuyen-tuan {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .chuyen-tuan button {
+      min-width: 150px;
+      padding: 12px 18px;
+      border: 1px solid #b8cde0;
+      border-radius: 8px;
+      background: white;
+      color: #1b6293;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chuyen-tuan button:hover {
+      background: #e6f0fa;
+    }
+
+    .chuyen-tuan button:disabled {
+      background: #e9eef4;
+      color: #8b9bab;
+      border-color: #d6e0e9;
+      cursor: default;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #68afe8;
+      outline-offset: 3px;
+    }
+
+    .khung-bang {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #cbd9e7;
+      border-radius: 12px;
+    }
+
+    .bang-lich {
+      width: 100%;
+      min-width: 1100px;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .bang-lich th {
+      padding: 18px 10px;
+      background: #dce7f5;
+      color: #284e6d;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .bang-lich th,
+    .bang-lich td {
+      border-right: 1px solid #d1ddea;
+      border-bottom: 1px solid #d1ddea;
+    }
+
+    .bang-lich tr > :last-child {
+      border-right: none;
+    }
+
+    .bang-lich td {
+      padding: 17px 12px;
+      line-height: 1.6;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .bang-lich tbody tr:last-child > td {
+      border-bottom: none;
+    }
+
+    .bang-lich .nen-nhat td {
+      background: #f7f9fc;
+    }
+
+    .bang-lich .o-ngay {
+      text-align: center;
+      white-space: normal;
+    }
+
+    .ten-thu {
+      display: block;
+      margin-bottom: 4px;
+      color: #17669f;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .ngay-thang {
+      display: block;
+      color: #627b93;
+      font-size: 15px;
+    }
+
+    .bang-lich .o-buoi,
+    .bang-lich .o-gio {
+      text-align: center;
+    }
+
+    .bang-lich .ngay-trong td {
+      height: 85px;
+    }
+
+    .bang-lich .hom-nay .o-ngay {
+      background: #edf6ff;
+      box-shadow: inset 4px 0 #2583bd;
+    }
+
+    .lien-ket {
+      color: #17669f;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .lien-ket:hover {
+      text-decoration: underline;
+    }
+
+    .trang-thai {
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #e8f0f8;
+      color: #365b78;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .trang-thai:empty {
+      display: none;
+    }
+
+    .loi {
+      background: #fff0ef;
+      color: #a33131;
+    }
+
+    @media (max-width: 760px) {
+      .trang-lich { padding: 20px 12px; }
+
+      .dau-trang {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .ten-don-vi { font-size: 19px; }
+      .thong-tin-tuan { text-align: left; }
+      .thong-tin-tuan h2 { font-size: 21px; }
+      .chuyen-tuan { gap: 6px; }
+
+      .chuyen-tuan button {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 5px;
+        font-size: 13px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 9mm;
+      }
+
+      body { background: white; }
+      .trang-lich { padding: 0; }
+
+      .chuyen-tuan,
+      .trang-thai,
+      .nhan-nho {
+        display: none;
+      }
+
+      .khung-bang {
+        overflow: visible;
+        border-radius: 0;
+      }
+
+      .bang-lich { min-width: 0; }
+
+      .bang-lich th,
+      .bang-lich td {
+        padding: 7px 5px;
+        font-size: 9pt;
+      }
+
+      .ten-thu { font-size: 11pt; }
+      .ngay-thang { font-size: 9pt; }
+      .bang-lich .ngay-trong td { height: 40px; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="trang-lich">
+
+    <header class="dau-trang">
+      <div>
+        <p class="nhan-nho">LỊCH LÀM VIỆC</p>
+
+        <!-- THAY TÊN ĐƠN VỊ Ở DÒNG DƯỚI -->
+        <h1 class="ten-don-vi">
+          TRƯỜNG TIỂU HỌC VÀ TRUNG HỌC CƠ SỞ NHỊ QUÝ
+        </h1>
+      </div>
+
+      <div class="thong-tin-tuan">
+        <h2 id="tieu-de-tuan">LỊCH CÔNG TÁC TUẦN</h2>
+        <p id="khoang-ngay"></p>
+      </div>
+    </header>
+
+    <nav class="chuyen-tuan" aria-label="Chọn tuần">
+      <button id="tuan-truoc" type="button">
+        ← Tuần trước
+      </button>
+
+      <button id="tuan-hien-tai" type="button">
+        Tuần hiện tại
+      </button>
+
+      <button id="tuan-sau" type="button">
+        Tuần sau →
+      </button>
+    </nav>
+
+    <p
+      id="trang-thai"
+      class="trang-thai"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <div
+      class="khung-bang"
+      tabindex="0"
+      aria-label="Bảng lịch công tác, cuộn ngang để xem đủ cột"
+    >
+      <table class="bang-lich">
+        <colgroup>
+          <col style="width:10%">
+          <col style="width:6%">
+          <col style="width:7%">
+          <col style="width:33%">
+          <col style="width:17%">
+          <col style="width:20%">
+          <col style="width:7%">
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th scope="col">Thứ / Ngày</th>
+            <th scope="col">Buổi</th>
+            <th scope="col">Thời gian</th>
+            <th scope="col">Nội dung</th>
+            <th scope="col">Thành phần</th>
+            <th scope="col">Địa điểm</th>
+            <th scope="col">Đính kèm</th>
+          </tr>
+        </thead>
+
+        <tbody id="noi-dung-lich"></tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+
+  <script>
+    const MOT_NGAY = 86400000;
+
+    const CAC_THU = [
+      "Thứ Hai",
+      "Thứ Ba",
+      "Thứ Tư",
+      "Thứ Năm",
+      "Thứ Sáu",
+      "Thứ Bảy",
+      "Chủ Nhật"
+    ];
+
+    const CAC_BUOI = ["Sáng", "Chiều", "Tối"];
+
+    const $ = id => document.getElementById(id);
+
+    let db = null;
+    let luotTai = 0;
+
+    /* NGÀY THÁNG */
+
+    function homNay() {
+      const p = Object.fromEntries(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Ho_Chi_Minh",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        })
+        .formatToParts(new Date())
+        .map(x => [x.type, x.value])
+      );
+
+      return `${p.year}-${p.month}-${p.day}`;
+    }
+
+    function congNgay(ngay, soNgay) {
+      return new Date(
+        Date.parse(ngay + "T00:00:00Z") +
+        soNgay * MOT_NGAY
+      ).toISOString().slice(0, 10);
+    }
+
+    function thuHai(ngay) {
+      const thu = new Date(
+        ngay + "T00:00:00Z"
+      ).getUTCDay();
+
+      return congNgay(ngay, -((thu + 6) % 7));
+    }
+
+    function hienNgay(ngay) {
+      return ngay.split("-").reverse().join("/");
+    }
+
+    function soTuan(ngay) {
+      const nam = new Date(
+        congNgay(ngay, 3) + "T00:00:00Z"
+      ).getUTCFullYear();
+
+      const tuanDau = thuHai(nam + "-01-04");
+
+      return Math.round(
+        (
+          Date.parse(ngay + "T00:00:00Z") -
+          Date.parse(tuanDau + "T00:00:00Z")
+        ) / (7 * MOT_NGAY)
+      ) + 1;
+    }
+
+    function ngayHopLe(ngay) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ngay || "")) {
+        return false;
+      }
+
+      const moc = Date.parse(ngay + "T00:00:00Z");
+
+      return (
+        Number.isFinite(moc) &&
+        ngay >= "1900-01-01" &&
+        ngay <= "2100-12-31" &&
+        new Date(moc).toISOString().slice(0, 10) === ngay
+      );
+    }
+
+    const ngayTrenLink = new URLSearchParams(
+      location.search
+    ).get("week");
+
+    let tuanDangXem = thuHai(
+      ngayHopLe(ngayTrenLink) ? ngayTrenLink : homNay()
+    );
+
+    /* THÔNG BÁO */
+
+    function thongBao(chu, laLoi = false) {
+      $("trang-thai").textContent = chu;
+
+      $("trang-thai").className =
+        "trang-thai" + (laLoi ? " loi" : "");
+    }
+
+    /* TẠO CÁC Ô TRONG BẢNG */
+
+    function taoThe(ten, chu, tenLop) {
+      const the = document.createElement(ten);
+
+      if (chu !== undefined) {
+        the.textContent = chu;
+      }
+
+      if (tenLop) {
+        the.className = tenLop;
+      }
+
+      return the;
+    }
+
+    function taoONgay(ngay, viTri, soDong) {
+      const o = taoThe("td", undefined, "o-ngay");
+
+      o.rowSpan = soDong;
+
+      o.append(
+        taoThe("span", CAC_THU[viTri], "ten-thu"),
+        taoThe("span", hienNgay(ngay), "ngay-thang")
+      );
+
+      return o;
+    }
+
+    function taoDong(ngay, viTri) {
+      const dong = taoThe("tr");
+
+      if (viTri % 2 === 1) {
+        dong.classList.add("nen-nhat");
+      }
+
+      if (ngay === homNay()) {
+        dong.classList.add("hom-nay");
+      }
+
+      return dong;
+    }
+
+    function taoODinhKem(duongDan) {
+      const o = taoThe("td");
+
+      if (!duongDan) {
+        return o;
+      }
+
+      try {
+        const u = new URL(duongDan);
+
+        if (
+          u.protocol !== "https:" ||
+          u.username ||
+          u.password
+        ) {
+          return o;
+        }
+
+        const a = taoThe(
+          "a",
+          "Tài liệu ↗",
+          "lien-ket"
+        );
+
+        a.href = u.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        o.append(a);
+      } catch {}
+
+      return o;
+    }
+
+    /* HIỂN THỊ BẢNG LỊCH */
+
+    function veLich(cacLich, dauTuan) {
+      const bang = $("noi-dung-lich");
+
+      bang.replaceChildren();
+
+      for (let i = 0; i < 7; i++) {
+        const ngay = congNgay(dauTuan, i);
+
+        const trongNgay = cacLich
+          .filter(x => x.event_date === ngay)
+          .sort((a, b) =>
+            CAC_BUOI.indexOf(a.session) -
+              CAC_BUOI.indexOf(b.session) ||
+            (a.event_time || "99").localeCompare(
+              b.event_time || "99"
+            ) ||
+            a.id.localeCompare(b.id)
+          );
+
+        if (!trongNgay.length) {
+          const dong = taoDong(ngay, i);
+
+          dong.classList.add("ngay-trong");
+          dong.append(taoONgay(ngay, i, 1));
+
+          for (let j = 0; j < 6; j++) {
+            dong.append(taoThe("td", ""));
+          }
+
+          bang.append(dong);
+
+          continue;
+        }
+
+        let daCoNgay = false;
+
+        CAC_BUOI.forEach(buoi => {
+          const trongBuoi = trongNgay.filter(
+            x => x.session === buoi
+          );
+
+          trongBuoi.forEach((lich, viTri) => {
+            const dong = taoDong(ngay, i);
+
+            if (!daCoNgay) {
+              dong.append(
+                taoONgay(ngay, i, trongNgay.length)
+              );
+
+              daCoNgay = true;
+            }
+
+            if (viTri === 0) {
+              const o = taoThe("td", buoi, "o-buoi");
+
+              o.rowSpan = trongBuoi.length;
+
+              dong.append(o);
+            }
+
+            dong.append(
+              taoThe(
+                "td",
+                (lich.event_time || "").slice(0, 5),
+                "o-gio"
+              ),
+
+              taoThe("td", lich.content),
+              taoThe("td", lich.participants),
+              taoThe("td", lich.location),
+              taoODinhKem(lich.attachment_url)
+            );
+
+            bang.append(dong);
+          });
+        });
+      }
+    }
+
+    /* ĐỌC DỮ LIỆU THẬT TỪ SUPABASE */
+
+    async function docLich(dauTuan, cuoiTuan) {
+      const ketQua = [];
+
+      for (let dau = 0; ; dau += 500) {
+        const {data, error} = await db
+          .from("events")
+          .select(
+            "id,event_date,session,event_time,content,participants,location,attachment_url"
+          )
+          .gte("event_date", dauTuan)
+          .lte("event_date", cuoiTuan)
+          .order("event_date")
+          .order("id")
+          .range(dau, dau + 499);
+
+        if (error) {
+          throw error;
+        }
+
+        ketQua.push(...data);
+
+        if (data.length < 500) {
+          return ketQua;
+        }
+      }
+    }
+
+    async function taiLich() {
+      if (!db) {
+        return;
+      }
+
+      const lan = ++luotTai;
+      const dauTuan = tuanDangXem;
+      const cuoiTuan = congNgay(dauTuan, 6);
+
+      $("tieu-de-tuan").textContent =
+        "LỊCH CÔNG TÁC TUẦN " + soTuan(dauTuan);
+
+      $("khoang-ngay").textContent =
+        `Từ ngày ${hienNgay(dauTuan)} đến ngày ${hienNgay(cuoiTuan)}`;
+
+      $("tuan-hien-tai").disabled =
+        dauTuan === thuHai(homNay());
+
+      veLich([], dauTuan);
+
+      thongBao("Đang tải lịch công tác…");
+
+      const diaChi = new URL(location.href);
+
+      diaChi.searchParams.set("week", dauTuan);
+
+      history.replaceState(null, "", diaChi);
+
+      try {
+        const cacLich = await docLich(dauTuan, cuoiTuan);
+
+        if (lan !== luotTai) {
+          return;
+        }
+
+        veLich(cacLich, dauTuan);
+
+        thongBao(
+          cacLich.length
+            ? ""
+            : "Tuần này chưa có lịch công tác."
+        );
+      } catch (loi) {
+        if (lan === luotTai) {
+          thongBao(
+            "Không tải được lịch: " +
+            (
+              loi.message ||
+              "Kiểm tra mạng rồi tải lại trang."
+            ),
+            true
+          );
+        }
+      }
+    }
+
+    /* CHUYỂN TUẦN */
+
+    $("tuan-truoc").onclick = () => {
+      tuanDangXem = congNgay(tuanDangXem, -7);
+      taiLich();
+    };
+
+    $("tuan-sau").onclick = () => {
+      tuanDangXem = congNgay(tuanDangXem, 7);
+      taiLich();
+    };
+
+    $("tuan-hien-tai").onclick = () => {
+      tuanDangXem = thuHai(homNay());
+      taiLich();
+    };
+
+    /* KHỞI ĐỘNG TRANG CÔNG KHAI */
+
+    function khoiDong() {
+      try {
+        const c = window.APP_CONFIG;
+
+        if (
+          !c?.supabaseUrl?.trim().startsWith("https://") ||
+          !c?.supabasePublishableKey?.trim().startsWith("sb_publishable_")
+        ) {
+          throw new Error(
+            "Kiểm tra Project URL và Publishable key trong config.js."
+          );
+        }
+
+        if (!window.supabase) {
+          throw new Error(
+            "Không tải được thư viện Supabase. Kiểm tra mạng rồi tải lại trang."
+          );
+        }
+
+        db = window.supabase.createClient(
+          c.supabaseUrl.trim(),
+          c.supabasePublishableKey.trim(),
+          {
+            auth: {
+              persistSession: false,
+              autoRefreshToken: false,
+              detectSessionInUrl: false
+            }
+          }
+        );
+
+        taiLich();
+      } catch (loi) {
+        thongBao(loi.message, true);
+      }
+    }
+
+    khoiDong();
+  </script>
+</body>
+</html>

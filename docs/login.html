@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Đăng nhập — Lịch công tác</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      color: #243b53;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .khung {
+      width: 100%;
+      max-width: 450px;
+      padding: 34px;
+      background: white;
+      border: 1px solid #d5e1ec;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(30, 70, 100, 0.06);
+    }
+
+    .quay-lai {
+      display: inline-block;
+      margin-bottom: 28px;
+      color: #176497;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nhan-nho {
+      color: #73889c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: #175e91;
+      font-size: 29px;
+    }
+
+    .mo-ta {
+      margin-bottom: 26px;
+      color: #647b91;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: 1px solid #bdcede;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 2px solid #80b9e1;
+      outline-offset: 1px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #176497;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #124f79;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #80b9e1;
+      outline-offset: 3px;
+    }
+
+    .thong-bao {
+      margin: 20px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #edf3f8;
+      color: #365b78;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .thong-bao:empty {
+      display: none;
+    }
+
+    .loi {
+      background: #fff0ef;
+      color: #a33131;
+    }
+
+    .thanh-cong {
+      background: #e8f5ed;
+      color: #246644;
+    }
+
+    .thong-tin {
+      margin: 22px 0;
+      padding: 16px;
+      border: 1px solid #dce6ef;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .thong-tin p {
+      margin: 8px 0;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .ghi-chu {
+      margin-top: 22px;
+      color: #74889b;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .khung {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="khung">
+
+    <a class="quay-lai" href="index.html">← Xem lịch công tác</a>
+
+    <p class="nhan-nho">HỆ THỐNG LỊCH CÔNG TÁC</p>
+    <h1 id="tieu-de">Đăng nhập</h1>
+
+    <p class="mo-ta" id="mo-ta">
+      Đăng nhập để cập nhật lịch công tác.
+    </p>
+
+    <form id="form-dang-nhap">
+      <label for="email">
+        Email
+        <input
+          id="email"
+          type="email"
+          autocomplete="username"
+          placeholder="Nhập email được cấp"
+          required
+        >
+      </label>
+
+      <label for="mat-khau">
+        Mật khẩu
+        <input
+          id="mat-khau"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Nhập mật khẩu"
+          required
+        >
+      </label>
+
+      <button id="nut-dang-nhap" type="submit" disabled>
+        Đăng nhập
+      </button>
+    </form>
+
+    <section id="khu-vuc-tai-khoan" hidden>
+      <div class="thong-tin">
+        <p><strong>Họ tên:</strong> <span id="ho-ten"></span></p>
+        <p><strong>Email:</strong> <span id="email-tai-khoan"></span></p>
+        <p><strong>Quyền:</strong> <span id="quyen"></span></p>
+      </div>
+
+      <button id="nut-dang-xuat" type="button">
+        Đăng xuất
+      </button>
+      <p>
+  <a href="manage.html" class="quay-lai">
+    Mở trang quản lý lịch →
+  </a>
+</p>
+    </section>
+
+    <p
+      id="thong-bao"
+      class="thong-bao"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <p class="ghi-chu" id="ghi-chu">
+      Tài khoản do quản trị viên cấp.
+      Nếu quên mật khẩu, hãy liên hệ quản trị viên.
+    </p>
+
+  </main>
+
+  <!-- Đọc cấu hình bạn đã điền -->
+  <script src="config.js"></script>
+
+  <!-- Thư viện kết nối Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+
+  <script>
+    const formDangNhap = document.getElementById("form-dang-nhap");
+    const nutDangNhap = document.getElementById("nut-dang-nhap");
+    const khuVucTaiKhoan = document.getElementById("khu-vuc-tai-khoan");
+
+    let ketNoi = null;
+
+    function thongBao(noiDung, loai) {
+      const oThongBao = document.getElementById("thong-bao");
+
+      oThongBao.textContent = noiDung;
+      oThongBao.className = "thong-bao";
+
+      if (loai) {
+        oThongBao.classList.add(loai);
+      }
+    }
+
+    function giaiThichLoi(loi) {
+      if (loi.code === "invalid_credentials") {
+        return "Email hoặc mật khẩu chưa đúng. Bạn kiểm tra lại nhé.";
+      }
+
+      if (loi.code === "email_not_confirmed") {
+        return "Email chưa được xác nhận. Kiểm tra tài khoản trong Authentication → Users của Supabase.";
+      }
+
+      const noiDung = loi.message || "Đã xảy ra lỗi.";
+      const chuThuong = noiDung.toLowerCase();
+
+      if (chuThuong.includes("invalid api key")) {
+        return "Khóa kết nối chưa đúng. Kiểm tra Publishable key trong config.js.";
+      }
+
+      if (
+        chuThuong.includes("failed to fetch") ||
+        chuThuong.includes("network")
+      ) {
+        return "Không kết nối được Supabase. Kiểm tra mạng và Project URL trong config.js.";
+      }
+
+      return noiDung;
+    }
+
+    async function hienThiTaiKhoan(nguoiDung) {
+      const ketQua = await ketNoi
+        .from("profiles")
+        .select("full_name, role, active")
+        .eq("id", nguoiDung.id)
+        .single();
+
+      if (ketQua.error) {
+        throw new Error(
+          "Đã xác thực tài khoản nhưng chưa đọc được hồ sơ: " +
+          ketQua.error.message
+        );
+      }
+
+      const hoSo = ketQua.data;
+
+      if (!hoSo.active) {
+        throw new Error(
+          "Tài khoản chưa được kích hoạt hoặc đã bị khóa. Hãy liên hệ quản trị viên."
+        );
+      }
+
+      document.getElementById("ho-ten").textContent =
+        hoSo.full_name;
+
+      document.getElementById("email-tai-khoan").textContent =
+        nguoiDung.email || "";
+
+      document.getElementById("quyen").textContent =
+        hoSo.role === "admin"
+          ? "Admin — Quản trị viên"
+          : "User — Người dùng";
+
+      document.getElementById("tieu-de").textContent =
+        "Đăng nhập thành công";
+
+      document.getElementById("mo-ta").textContent =
+        "Thông tin tài khoản của bạn:";
+
+      formDangNhap.hidden = true;
+      khuVucTaiKhoan.hidden = false;
+      document.getElementById("ghi-chu").hidden = true;
+
+      formDangNhap.reset();
+
+      thongBao(
+        "Đã kết nối Supabase và xác nhận quyền tài khoản.",
+        "thanh-cong"
+      );
+    }
+
+    async function khoiDong() {
+      try {
+        const cauHinh = window.APP_CONFIG;
+
+        if (!cauHinh) {
+          throw new Error(
+            "Không tìm thấy cấu hình. Kiểm tra tệp config.js nằm cùng thư mục với login.html."
+          );
+        }
+
+        const diaChi = (cauHinh.supabaseUrl || "").trim();
+        const khoa = (cauHinh.supabasePublishableKey || "").trim();
+
+        if (!diaChi.startsWith("https://")) {
+          throw new Error(
+            "Bạn chưa điền đúng Project URL trong config.js."
+          );
+        }
+
+        if (!khoa.startsWith("sb_publishable_")) {
+          throw new Error(
+            "Hãy điền Publishable key bắt đầu bằng sb_publishable_ vào config.js."
+          );
+        }
+
+        if (!window.supabase) {
+          throw new Error(
+            "Chưa tải được thư viện Supabase. Kiểm tra mạng rồi tải lại trang."
+          );
+        }
+
+        ketNoi = window.supabase.createClient(diaChi, khoa);
+
+        thongBao("Đang kiểm tra phiên đăng nhập…");
+
+        const phien = await ketNoi.auth.getSession();
+
+        if (phien.error) {
+          throw phien.error;
+        }
+
+        if (phien.data.session) {
+          const xacThuc = await ketNoi.auth.getUser();
+
+          if (xacThuc.error) {
+            throw xacThuc.error;
+          }
+
+          await hienThiTaiKhoan(xacThuc.data.user);
+        } else {
+          thongBao("Bạn có thể đăng nhập bằng tài khoản đã được cấp.");
+        }
+
+        nutDangNhap.disabled = false;
+      } catch (loi) {
+        if (ketNoi) {
+          await ketNoi.auth.signOut({ scope: "local" });
+          nutDangNhap.disabled = false;
+        }
+
+        thongBao(giaiThichLoi(loi), "loi");
+      }
+    }
+
+    formDangNhap.addEventListener("submit", async function(suKien) {
+      suKien.preventDefault();
+
+      if (!ketNoi) {
+        return;
+      }
+
+      nutDangNhap.disabled = true;
+      nutDangNhap.textContent = "Đang đăng nhập…";
+      thongBao("Đang kiểm tra tài khoản…");
+
+      try {
+        const email = document.getElementById("email").value.trim();
+        const matKhau = document.getElementById("mat-khau").value;
+
+        const ketQua = await ketNoi.auth.signInWithPassword({
+          email: email,
+          password: matKhau
+        });
+
+        if (ketQua.error) {
+          throw ketQua.error;
+        }
+
+        await hienThiTaiKhoan(ketQua.data.user);
+      } catch (loi) {
+        await ketNoi.auth.signOut({ scope: "local" });
+        thongBao(giaiThichLoi(loi), "loi");
+      } finally {
+        nutDangNhap.disabled = false;
+        nutDangNhap.textContent = "Đăng nhập";
+      }
+    });
+
+    document.getElementById("nut-dang-xuat").addEventListener(
+      "click",
+      async function() {
+        const nut = document.getElementById("nut-dang-xuat");
+        nut.disabled = true;
+
+        const ketQua = await ketNoi.auth.signOut({
+          scope: "local"
+        });
+
+        if (ketQua.error) {
+          thongBao(giaiThichLoi(ketQua.error), "loi");
+          nut.disabled = false;
+          return;
+        }
+
+        location.reload();
+      }
+    );
+
+    khoiDong();
+  </script>
+</body>
+</html>

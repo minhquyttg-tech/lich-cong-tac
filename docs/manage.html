@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Quản lý lịch công tác</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #243b53;
+      font: 16px "Segoe UI", Arial, sans-serif;
+    }
+
+    .trang {
+      max-width: 1400px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    header,
+    .hang,
+    .thao-tac {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      color: #175e91;
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: #285570;
+      margin: 0 0 18px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    #tai-khoan {
+      margin: 0;
+      color: #647b91;
+    }
+
+    .the {
+      background: white;
+      padding: 24px;
+      border: 1px solid #d5e1ec;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      margin-top: 7px;
+      border: 1px solid #bdcede;
+      border-radius: 7px;
+      font: inherit;
+      color: inherit;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .luoi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    button,
+    .nut {
+      display: inline-block;
+      padding: 11px 16px;
+      border: 1px solid #bdcede;
+      border-radius: 7px;
+      background: white;
+      color: #176497;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    button:hover,
+    .nut:hover {
+      background: #edf4fa;
+    }
+
+    .chinh {
+      background: #176497;
+      color: white;
+      border-color: #176497;
+    }
+
+    .chinh:hover {
+      background: #124f79;
+    }
+
+    .xoa {
+      color: #a33131;
+    }
+
+    button:disabled,
+    fieldset:disabled {
+      opacity: 0.65;
+    }
+
+    button:disabled {
+      cursor: wait;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #80b9e1;
+      outline-offset: 2px;
+    }
+
+    .ghi-chu {
+      color: #73869a;
+      font-size: 13px;
+    }
+
+    .trang-thai {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #e8f0f8;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .loi {
+      color: #a33131;
+      background: #fff0ef;
+    }
+
+    .thanh-cong {
+      color: #246644;
+      background: #e8f5ed;
+    }
+
+    .khung-bang {
+      overflow-x: auto;
+      border: 1px solid #d5e1ec;
+      border-radius: 9px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 950px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #d5e1ec;
+      line-height: 1.6;
+    }
+
+    th {
+      background: #e7eff8;
+      font-size: 14px;
+    }
+
+    td {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-width: 420px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td button {
+      padding: 6px 10px;
+      font-size: 13px;
+      margin: 2px;
+    }
+
+    .hang label {
+      min-width: 180px;
+      flex: 1;
+    }
+
+    /* Điều chỉnh bộ chọn lịch tiếng Việt */
+
+    .flatpickr-current-month {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 15px;
+    }
+
+    .flatpickr-current-month .flatpickr-monthDropdown-months {
+      min-width: 0;
+      max-width: 155px;
+      margin: 0;
+    }
+
+    .flatpickr-current-month .numInputWrapper {
+      flex: 0 0 60px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 700px) {
+      .trang {
+        padding: 16px 12px;
+      }
+
+      .the {
+        padding: 17px;
+      }
+
+      .luoi {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="trang">
+
+    <p
+      id="trang-thai"
+      class="trang-thai"
+      role="status"
+      aria-live="polite"
+    >
+      Đang kiểm tra tài khoản…
+    </p>
+
+    <main id="ung-dung" hidden>
+
+      <header>
+        <div>
+          <h1>Quản lý lịch công tác</h1>
+          <p id="tai-khoan"></p>
+        </div>
+
+        <div class="thao-tac">
+          <a class="nut" href="index.html">Xem lịch</a>
+
+          <button id="dang-xuat" type="button">
+            Đăng xuất
+          </button>
+        </div>
+      </header>
+
+      <section class="the">
+        <h2 id="tieu-de-form">Thêm công việc</h2>
+
+        <form id="form-lich">
+          <fieldset id="cac-truong" disabled>
+
+            <label>
+              Người phụ trách
+              <select id="chu-so-huu" required></select>
+            </label>
+
+            <div class="luoi">
+
+              <label>
+                Ngày (ngày/tháng/năm)
+                <input
+                  id="ngay"
+                  type="text"
+                  placeholder="dd/mm/yyyy"
+                  autocomplete="off"
+                  required
+                >
+              </label>
+
+              <label>
+                Buổi
+                <select id="buoi">
+                  <option>Sáng</option>
+                  <option>Chiều</option>
+                  <option>Tối</option>
+                </select>
+              </label>
+
+              <label>
+                Thời gian
+                <input id="gio" type="time">
+              </label>
+
+            </div>
+
+            <label>
+              Nội dung công việc
+              <textarea
+                id="noi-dung"
+                rows="3"
+                maxlength="3000"
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              Thành phần
+              <textarea
+                id="thanh-phan"
+                rows="2"
+                maxlength="1500"
+              ></textarea>
+            </label>
+
+            <div class="luoi">
+
+              <label>
+                Địa điểm
+                <input id="dia-diem" maxlength="1000">
+              </label>
+
+              <label>
+                Đường dẫn tài liệu
+                <input
+                  id="dinh-kem"
+                  type="url"
+                  placeholder="https://…"
+                  maxlength="2000"
+                >
+              </label>
+
+            </div>
+
+            <p class="ghi-chu">
+              Công việc đã lưu sẽ được công bố trên lịch chung.
+              Người phụ trách là tài khoản có quyền cập nhật công việc.
+            </p>
+
+            <div class="thao-tac">
+              <button class="chinh" id="luu" type="submit">
+                Lưu công việc
+              </button>
+
+              <button id="huy-sua" type="button">
+                Làm mới biểu mẫu
+              </button>
+            </div>
+
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="the">
+        <h2>Danh sách công việc</h2>
+
+        <div class="hang">
+
+          <label>
+            Xem tuần có ngày (ngày/tháng/năm)
+            <input
+              id="ngay-loc"
+              type="text"
+              placeholder="dd/mm/yyyy"
+              autocomplete="off"
+              required
+            >
+          </label>
+
+          <label>
+            Người phụ trách
+            <select id="nguoi-loc">
+              <option value="">Tất cả</option>
+            </select>
+          </label>
+
+          <button id="tai-lai" type="button">
+            Tải lại danh sách
+          </button>
+
+        </div>
+
+        <p id="pham-vi" class="ghi-chu"></p>
+
+        <div class="thao-tac" style="margin-bottom:16px">
+  <button id="tai-mau" type="button">
+    Tải mẫu CSV
+  </button>
+
+  <button id="nhap-csv" type="button">
+    Nhập CSV
+  </button>
+
+  <button id="xuat-csv" type="button">
+    Xuất CSV
+  </button>
+
+  <input
+    id="tep-csv"
+    type="file"
+    accept=".csv,text/csv"
+    hidden
+  >
+</div>
+
+<p class="ghi-chu">
+  Xuất CSV theo tuần và người phụ trách đang chọn.
+  Ngày trong CSV theo thứ tự ngày/tháng/năm.
+</p>
+
+<dialog
+  id="xem-truoc-csv"
+  style="
+    width:min(1000px,95vw);
+    max-height:90vh;
+    overflow:auto;
+    border:1px solid #bdcede;
+    border-radius:12px;
+    padding:24px;
+    color:inherit;
+  "
+>
+  <h2>Xem trước lịch nhập</h2>
+
+  <p id="tom-tat-csv"></p>
+
+  <div id="bang-csv" class="khung-bang"></div>
+
+  <p class="ghi-chu">
+    ID trống: tạo mới. Có ID: cập nhật lịch đó.
+    Không tự xóa lịch đang có.
+    Không nhập lặp lại tệp có ID trống
+    vì sẽ tạo công việc trùng.
+  </p>
+
+  <p
+    id="loi-csv"
+    class="ghi-chu"
+    style="color:#a33131"
+    role="status"
+  ></p>
+
+  <div class="thao-tac">
+    <button id="huy-nhap" type="button">
+      Hủy
+    </button>
+
+    <button
+      id="xac-nhan-nhap"
+      type="button"
+      class="chinh"
+    >
+      Xác nhận nhập
+    </button>
+  </div>
+</dialog>
+
+        <div class="khung-bang">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngày / Giờ</th>
+                <th>Nội dung</th>
+                <th>Phụ trách</th>
+                <th>Thành phần / Địa điểm</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+
+            <tbody id="danh-sach"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Cấu hình Supabase -->
+  <script src="config.js"></script>
+
+  <!-- Thư viện kết nối Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+
+  <!-- Bộ chọn lịch -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+
+  <!-- Ngôn ngữ tiếng Việt -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/vn.js"></script>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    let db;
+    let nguoiDung;
+    let hoSo;
+    let danhBa = [];
+    let banDangSua = null;
+    let dangLuu = false;
+    let luotTai = 0;
+
+    const laAdmin = () => hoSo.role === "admin";
+
+    const tenNguoi = id =>
+      danhBa.find(p => p.id === id)?.full_name || "Người dùng";
+
+    /* THÔNG BÁO */
+
+    function thongBao(noiDung, loai = "") {
+      $("trang-thai").textContent = noiDung;
+      $("trang-thai").className = "trang-thai " + loai;
+    }
+
+    function baoLoi(loi) {
+      const noiDung = loi.code === "42501"
+        ? "Bạn không có quyền thực hiện thao tác này. Kiểm tra người phụ trách và trạng thái tài khoản."
+        : loi.message || "Có lỗi xảy ra.";
+
+      thongBao(noiDung, "loi");
+    }
+
+    /* NGÀY THÁNG */
+
+    function homNay() {
+      const p = Object.fromEntries(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Ho_Chi_Minh",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        })
+        .formatToParts(new Date())
+        .map(x => [x.type, x.value])
+      );
+
+      return `${p.year}-${p.month}-${p.day}`;
+    }
+
+    function congNgay(ngay, soNgay) {
+      return new Date(
+        Date.parse(ngay + "T00:00:00Z") +
+        soNgay * 86400000
+      ).toISOString().slice(0, 10);
+    }
+
+    function thuHai(ngay) {
+      const thu = new Date(
+        ngay + "T00:00:00Z"
+      ).getUTCDay();
+
+      return congNgay(ngay, -((thu + 6) % 7));
+    }
+
+    function hienNgay(ngay) {
+      return ngay.split("-").reverse().join("/");
+    }
+
+    /* GÁN NGÀY VÀ ĐỒNG BỘ VỚI BỘ CHỌN LỊCH */
+
+    function ganNgay(id, ngayISO) {
+      const o = $(id);
+
+      if (o._flatpickr) {
+        o._flatpickr.setDate(
+          ngayISO,
+          false,
+          "Y-m-d"
+        );
+      } else {
+        o.value = ngayISO;
+      }
+    }
+
+    /* TẠO BỘ CHỌN NGÀY ĐỊNH DẠNG DD/MM/YYYY */
+
+    function taoBoChonNgay() {
+      if (
+        !window.flatpickr ||
+        !window.flatpickr.l10ns.vn
+      ) {
+        throw new Error(
+          "Chưa tải được bộ chọn ngày. Kiểm tra mạng rồi tải lại trang."
+        );
+      }
+
+      ["ngay", "ngay-loc"].forEach(id => {
+        window.flatpickr($(id), {
+          locale: "vn",
+
+          // Giá trị dùng khi lưu vào cơ sở dữ liệu
+          dateFormat: "Y-m-d",
+
+          // Định dạng người dùng nhìn thấy
+          altInput: true,
+          altFormat: "d/m/Y",
+
+          ariaDateFormat: "d/m/Y",
+
+          // Giữ cùng một bộ chọn lịch trên máy tính và điện thoại
+          disableMobile: true,
+
+          // Bấm chọn ngày trên lịch
+          allowInput: false,
+
+          minDate: "1900-01-01",
+          maxDate: "2100-12-31"
+        });
+      });
+    }
+
+    /* TẠO NỘI DUNG GIAO DIỆN */
+
+    function taoThe(ten, chu) {
+      const the = document.createElement(ten);
+
+      if (chu !== undefined) {
+        the.textContent = chu;
+      }
+
+      return the;
+    }
+
+    function themLuaChon(select, giaTri, chu) {
+      const o = taoThe("option", chu);
+
+      o.value = giaTri;
+
+      select.append(o);
+    }
+
+    /* ĐỌC DỮ LIỆU THEO TỪNG NHÓM */
+
+    async function docHet(taoTruyVan) {
+      const tatCa = [];
+
+      for (let dau = 0; ; dau += 500) {
+        const {data, error} = await taoTruyVan()
+          .range(dau, dau + 499);
+
+        if (error) {
+          throw error;
+        }
+
+        tatCa.push(...data);
+
+        if (data.length < 500) {
+          return tatCa;
+        }
+      }
+    }
+
+    /* ĐIỀU KHIỂN BIỂU MẪU */
+
+    function datTrangThaiLuu(coLuu) {
+  dangLuu = coLuu;
+
+  $("cac-truong").disabled = coLuu;
+
+  [
+    "ngay-loc",
+    "nguoi-loc",
+    "tai-lai",
+    "dang-xuat",
+    "tai-mau",
+    "nhap-csv",
+    "xuat-csv",
+    "tep-csv",
+    "xac-nhan-nhap",
+    "huy-nhap"
+  ].forEach(id => {
+    $(id).disabled = coLuu;
+
+    if ($(id)._flatpickr?.altInput) {
+      $(id)._flatpickr.altInput.disabled = coLuu;
+    }
+  });
+
+  $("luu").textContent = coLuu
+    ? "Đang lưu…"
+    : "Lưu công việc";
+}
+
+    function lamMoiForm() {
+      banDangSua = null;
+
+      $("form-lich").reset();
+
+      ganNgay(
+        "ngay",
+        $("ngay-loc").value || homNay()
+      );
+
+      $("chu-so-huu").value = nguoiDung.id;
+      $("chu-so-huu").disabled = !laAdmin();
+
+      $("tieu-de-form").textContent = "Thêm công việc";
+    }
+
+    function suaLich(lich) {
+      if (dangLuu) {
+        return;
+      }
+
+      banDangSua = {...lich};
+
+      $("chu-so-huu").value = lich.owner_id;
+
+      ganNgay("ngay", lich.event_date);
+
+      $("buoi").value = lich.session;
+      $("gio").value = (lich.event_time || "").slice(0, 5);
+      $("noi-dung").value = lich.content;
+      $("thanh-phan").value = lich.participants;
+      $("dia-diem").value = lich.location;
+      $("dinh-kem").value = lich.attachment_url;
+
+      $("tieu-de-form").textContent = "Sửa công việc";
+
+      $("form-lich").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    /* HIỂN THỊ DANH SÁCH */
+
+    function veDanhSach(cacLich) {
+      const bang = $("danh-sach");
+
+      bang.replaceChildren();
+
+      if (!cacLich.length) {
+        const dong = taoThe("tr");
+
+        const o = taoThe(
+          "td",
+          "Chưa có công việc trong bộ lọc này."
+        );
+
+        o.colSpan = 5;
+
+        dong.append(o);
+        bang.append(dong);
+
+        return;
+      }
+
+      const thuTu = ["Sáng", "Chiều", "Tối"];
+
+      cacLich.sort((a, b) =>
+        a.event_date.localeCompare(b.event_date) ||
+        thuTu.indexOf(a.session) - thuTu.indexOf(b.session) ||
+        (a.event_time || "99").localeCompare(
+          b.event_time || "99"
+        )
+      );
+
+      cacLich.forEach(lich => {
+        const dong = taoThe("tr");
+
+        dong.append(
+          taoThe(
+            "td",
+            `${hienNgay(lich.event_date)}\n${lich.session} · ${(lich.event_time || "").slice(0, 5)}`
+          ),
+
+          taoThe("td", lich.content),
+
+          taoThe("td", tenNguoi(lich.owner_id)),
+
+          taoThe(
+            "td",
+            [lich.participants, lich.location]
+              .filter(Boolean)
+              .join("\n")
+          )
+        );
+
+        const o = taoThe("td");
+
+        if (
+          laAdmin() ||
+          lich.owner_id === nguoiDung.id
+        ) {
+          const sua = taoThe("button", "Sửa");
+
+          sua.type = "button";
+          sua.onclick = () => suaLich(lich);
+
+          const xoa = taoThe("button", "Xóa");
+
+          xoa.type = "button";
+          xoa.className = "xoa";
+          xoa.onclick = () => xoaLich(lich);
+
+          o.append(sua, xoa);
+        } else {
+          o.textContent = "Chỉ xem";
+        }
+
+        dong.append(o);
+        bang.append(dong);
+      });
+    }
+
+    /* TẢI LỊCH TỪ SUPABASE */
+
+    async function taiLich(thongDiep = "") {
+      const ngay = $("ngay-loc").value;
+
+      if (!ngay) {
+        thongBao(
+          "Hãy chọn một ngày để xem tuần tương ứng.",
+          "loi"
+        );
+
+        return;
+      }
+
+      const lan = ++luotTai;
+      const dauTuan = thuHai(ngay);
+      const cuoiTuan = congNgay(dauTuan, 6);
+      const chuSoHuu = $("nguoi-loc").value;
+
+      thongBao("Đang tải danh sách…");
+
+      try {
+        const cacLich = await docHet(() => {
+          let q = db
+            .from("events")
+            .select("*")
+            .gte("event_date", dauTuan)
+            .lte("event_date", cuoiTuan)
+            .order("event_date")
+            .order("id");
+
+          return chuSoHuu
+            ? q.eq("owner_id", chuSoHuu)
+            : q;
+        });
+
+        if (lan !== luotTai) {
+          return;
+        }
+
+        veDanhSach(cacLich);
+
+        $("pham-vi").textContent =
+          `${hienNgay(dauTuan)} – ${hienNgay(cuoiTuan)} · ${cacLich.length} công việc`;
+
+        thongBao(
+          thongDiep || "Đã tải danh sách công việc.",
+          thongDiep ? "thanh-cong" : ""
+        );
+      } catch (loi) {
+        if (lan === luotTai) {
+          $("danh-sach").replaceChildren();
+          $("pham-vi").textContent = "";
+
+          baoLoi(loi);
+        }
+      }
+    }
+
+    /* XÓA CÔNG VIỆC */
+
+    async function xoaLich(lich) {
+      if (
+        dangLuu ||
+        !confirm(`Xóa công việc “${lich.content}”?`)
+      ) {
+        return;
+      }
+
+      datTrangThaiLuu(true);
+
+      try {
+        const {data, error} = await db
+          .from("events")
+          .delete()
+          .eq("id", lich.id)
+          .eq("updated_at", lich.updated_at)
+          .select("id");
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data.length) {
+          throw new Error(
+            "Lịch đã thay đổi hoặc bạn không còn quyền xóa. Hãy tải lại danh sách."
+          );
+        }
+
+        if (banDangSua?.id === lich.id) {
+          lamMoiForm();
+        }
+
+        await taiLich("Đã xóa công việc.");
+      } catch (loi) {
+        baoLoi(loi);
+      } finally {
+        datTrangThaiLuu(false);
+      }
+    }
+
+    /* THÊM HOẶC CẬP NHẬT CÔNG VIỆC */
+
+    $("form-lich").addEventListener(
+      "submit",
+      async suKien => {
+        suKien.preventDefault();
+
+        if (dangLuu) {
+          return;
+        }
+
+        datTrangThaiLuu(true);
+
+        try {
+          const lich = {
+            owner_id: laAdmin()
+              ? $("chu-so-huu").value
+              : nguoiDung.id,
+
+            event_date: $("ngay").value,
+            session: $("buoi").value,
+            event_time: $("gio").value || null,
+            content: $("noi-dung").value.trim(),
+            participants: $("thanh-phan").value.trim(),
+            location: $("dia-diem").value.trim(),
+            attachment_url: $("dinh-kem").value.trim()
+          };
+
+          if (!lich.content) {
+            throw new Error(
+              "Hãy nhập nội dung công việc."
+            );
+          }
+
+          if (lich.attachment_url) {
+            let diaChi;
+
+            try {
+              diaChi = new URL(lich.attachment_url);
+            } catch {
+              throw new Error(
+                "Đường dẫn tài liệu không hợp lệ."
+              );
+            }
+
+            if (
+              diaChi.protocol !== "https:" ||
+              diaChi.username ||
+              diaChi.password
+            ) {
+              throw new Error(
+                "Đường dẫn tài liệu phải bắt đầu bằng https:// và không chứa thông tin đăng nhập."
+              );
+            }
+          }
+
+          const ketQua = banDangSua
+            ? await db
+                .from("events")
+                .update(lich)
+                .eq("id", banDangSua.id)
+                .eq("updated_at", banDangSua.updated_at)
+                .select("id")
+            : await db
+                .from("events")
+                .insert(lich)
+                .select("id");
+
+          if (ketQua.error) {
+            throw ketQua.error;
+          }
+
+          if (!ketQua.data.length) {
+            throw new Error(
+              "Lịch đã thay đổi hoặc quyền cập nhật đã thay đổi. Hãy tải lại danh sách trước khi sửa."
+            );
+          }
+
+          ganNgay("ngay-loc", lich.event_date);
+
+          $("nguoi-loc").value = "";
+
+          lamMoiForm();
+
+          await taiLich("Đã lưu công việc.");
+        } catch (loi) {
+          baoLoi(loi);
+        } finally {
+          datTrangThaiLuu(false);
+        }
+      }
+    );
+
+    /* CÁC NÚT ĐIỀU KHIỂN */
+
+    $("huy-sua").onclick = () => {
+      if (!dangLuu) {
+        lamMoiForm();
+      }
+    };
+
+    $("ngay-loc").onchange = () => taiLich();
+
+    $("nguoi-loc").onchange = () => taiLich();
+
+    $("tai-lai").onclick = () => taiLich();
+
+    $("dang-xuat").onclick = async () => {
+      const {error} = await db.auth.signOut({
+        scope: "local"
+      });
+
+      if (error) {
+        baoLoi(error);
+        return;
+      }
+
+      location.href = "login.html";
+    };
+
+    /* KIỂM TRA ĐĂNG NHẬP VÀ KHỞI ĐỘNG */
+
+    async function khoiDong() {
+      try {
+        const c = window.APP_CONFIG;
+
+        if (
+          !c?.supabaseUrl?.startsWith("https://") ||
+          !c?.supabasePublishableKey?.startsWith("sb_publishable_")
+        ) {
+          throw new Error(
+            "Kiểm tra lại Project URL và Publishable key trong config.js."
+          );
+        }
+
+        if (!window.supabase) {
+          throw new Error(
+            "Không tải được thư viện Supabase. Kiểm tra mạng rồi tải lại trang."
+          );
+        }
+
+        taoBoChonNgay();
+
+        db = window.supabase.createClient(
+          c.supabaseUrl.trim(),
+          c.supabasePublishableKey.trim()
+        );
+
+        const {data, error} = await db.auth.getUser();
+
+        if (error || !data.user) {
+          location.href = "login.html";
+          return;
+        }
+
+        nguoiDung = data.user;
+
+        const ketQua = await db
+          .from("profiles")
+          .select("full_name, role, active")
+          .eq("id", nguoiDung.id)
+          .single();
+
+        if (ketQua.error) {
+          throw ketQua.error;
+        }
+
+        hoSo = ketQua.data;
+
+        if (!hoSo.active) {
+          throw new Error(
+            "Tài khoản đã bị khóa hoặc chưa kích hoạt. Hãy liên hệ quản trị viên."
+          );
+        }
+
+        danhBa = await docHet(() =>
+          db
+            .from("profiles")
+            .select("id, full_name, active")
+            .order("full_name")
+            .order("id")
+        );
+
+        danhBa.forEach(p => {
+          themLuaChon(
+            $("nguoi-loc"),
+            p.id,
+            p.full_name
+          );
+
+          if (
+            laAdmin() ||
+            p.id === nguoiDung.id
+          ) {
+            themLuaChon(
+              $("chu-so-huu"),
+              p.id,
+              p.full_name + (
+                p.active ? "" : " (đã khóa)"
+              )
+            );
+          }
+        });
+
+        $("tai-khoan").textContent =
+          `${hoSo.full_name} · ${laAdmin() ? "Admin — Quản trị viên" : "User — Người dùng"}`;
+
+        ganNgay("ngay-loc", homNay());
+
+        lamMoiForm();
+
+        $("ung-dung").hidden = false;
+
+        datTrangThaiLuu(false);
+
+        await taiLich();
+      } catch (loi) {
+        baoLoi(loi);
+      }
+    }
+
+    khoiDong();
+  </script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="csv.js"></script>
+</body>
+</html>
